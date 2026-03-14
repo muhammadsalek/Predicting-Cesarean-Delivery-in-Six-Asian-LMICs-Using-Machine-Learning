@@ -7,6 +7,8 @@
 [![License](https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge&labelColor=0d1117&logo=opensourceinitiative&logoColor=10b981)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Active%20Research-7c3aed?style=for-the-badge&labelColor=0d1117)](https://github.com)
 [![Journal](https://img.shields.io/badge/Output-Q1%20Journal%20Ready-00d4ff?style=for-the-badge&labelColor=0d1117)](https://github.com)
+[![N](https://img.shields.io/badge/Sample-37%2C982%20Women-ff6b6b?style=for-the-badge&labelColor=0d1117)](https://github.com)
+[![Countries](https://img.shields.io/badge/Countries-6%20Asian%20LMICs-f59e0b?style=for-the-badge&labelColor=0d1117)](https://github.com)
 
 </div>
 
@@ -22,7 +24,21 @@
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
 ![matplotlib](https://img.shields.io/badge/matplotlib-11557c?style=flat-square&logoColor=white)
 ![seaborn](https://img.shields.io/badge/seaborn-4C72B0?style=flat-square&logoColor=white)
-![DHS](https://img.shields.io/badge/DHS_Program-Data-00d4ff?style=flat-square&logoColor=white)
+![DHS](https://img.shields.io/badge/DHS_Program-USAID%20Funded-00d4ff?style=flat-square&logoColor=white)
+
+</div>
+
+---
+
+<div align="center">
+
+```
+╔══════════════════════════════════════════════════════════════════════╗
+║  🏥  37,982 Women  ·  6 Countries  ·  17 ML Algorithms  ·  USAID   ║
+║  🌏  Bangladesh · Nepal · Indonesia · Myanmar · Maldives · Pakistan  ║
+║  🤖  Best Model: Extra Trees  →  Accuracy 0.88  ·  F1 Score 0.87   ║
+╚══════════════════════════════════════════════════════════════════════╝
+```
 
 </div>
 
@@ -30,29 +46,33 @@
 
 ## Overview
 
-This study develops and validates **machine learning models** to predict cesarean delivery among women aged 15–49 years across **six Asian low- and middle-income countries (LMICs)** — Bangladesh, Nepal, Myanmar, Maldives, Indonesia, and Pakistan — using nationally representative **Demographic and Health Survey (DHS)** data. The analysis applies 17 machine learning algorithms and global/local feature importance methods to identify the strongest sociodemographic, reproductive, and healthcare determinants of cesarean delivery.
+This study develops and validates **machine learning models** to predict cesarean delivery among women aged 15–49 years across **six South and Southeast Asian low- and middle-income countries (LMICs)** using nationally representative **Demographic and Health Survey (DHS)** data funded by USAID. The analysis benchmarks 17 machine learning algorithms and applies global/local SHAP-based feature importance to identify the strongest sociodemographic, reproductive, and healthcare determinants of cesarean delivery across diverse national healthcare contexts.
 
-**Pipeline:**
+**Analysis Pipeline:**
 
 ```
-DHS Survey Data (6 Countries)
+DHS Survey Data  (6 Countries · USAID-Funded · Cross-Sectional)
+          │
+          │  Bangladesh (2022) · Nepal (2022) · Indonesia (2023–24)
+          │  Myanmar (2015–16) · Maldives (2016–17) · Pakistan (2017–18)
+          ▼
+   Preprocessing       cleaning · recoding · pooling · feature engineering
+   (n = 37,982)        women 15–49 yrs · ≥1 live birth · complete delivery data
           │
           ▼
-   Preprocessing          cleaning · recoding · merging · feature engineering
+   Model Training      17 ML algorithms · stratified cross-validation
+   (Python/sklearn)    Extra Trees · RF · GBM · XGBoost · LightGBM · CatBoost
+                       + linear · naive bayes · KNN · SVM · baselines
           │
           ▼
-   Model Training         17 ML algorithms · cross-validation
-   (Python / sklearn)     Extra Trees · RF · GBM · XGBoost · LightGBM · CatBoost
+   Model Evaluation    accuracy · F1 score · ROC-AUC · confusion matrix
           │
           ▼
-   Model Evaluation       accuracy · F1 score · ROC-AUC · confusion matrix
+   Explainability      global SHAP · local SHAP · cross-national feature ranking
+   (SHAP)
           │
           ▼
-   Explainability         global SHAP · local SHAP · feature importance ranking
-   (SHAP)                 cross-national interpretation
-          │
-          ▼
-   Outputs                300 DPI figures · CSV tables · policy brief
+   Outputs             300 DPI figures · CSV tables · policy brief
 ```
 
 ---
@@ -85,8 +105,6 @@ Faculty of Graduate Education, Daffodil International University, Dhaka, Banglad
 📧 [jamal-sta@sust.edu](mailto:jamal-sta@sust.edu)
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--8360--3274-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0000-0002-8360-3274)
 
----
-
 **Co-Author**
 
 **Md Salek Miah**
@@ -96,12 +114,55 @@ Shahjalal University of Science and Technology (SUST), Sylhet-3114, Bangladesh
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--5973--461X-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0005-5973-461X)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Md_Salek_Miah-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/md-salek-miah-b34309329/)
 
----
-
 **Affiliation**
 
 Biostatistics, Epidemiology, and Public Health Research Team
 Department of Statistics, Shahjalal University of Science & Technology (SUST), Sylhet-3114, Bangladesh
+
+---
+
+## Study Design & Data Source
+
+### Survey Overview
+
+This study used secondary data from the most recent **Demographic and Health Surveys (DHS)** conducted in six South and Southeast Asian countries. The DHS are **cross-sectional, nationally representative surveys** funded by the **United States Agency for International Development (USAID)** and conducted with the participation of national statistical and health agencies. Using structured questionnaires administered by trained interviewers, DHS surveys gather standardized data on reproductive health, maternal and child health, household sociodemographic characteristics, and healthcare service utilization. The **multi-country design** enables comparative analysis across diverse healthcare environments and provides cross-national evidence on the determinants of cesarean delivery in low- and middle-income settings.
+
+### DHS Surveys Used
+
+| 🌍 Country | 📅 Survey Year | 🔗 Source | 👩 Sample (n) |
+|:-----------|:--------------|:----------|-------------:|
+| 🇧🇩 **Bangladesh** | **2022** | [DHS Program](https://dhsprogram.com) | **5,043** |
+| 🇳🇵 **Nepal** | **2022** | [DHS Program](https://dhsprogram.com) | **2,854** |
+| 🇮🇩 **Indonesia** | **2023–24** | [DHS Program](https://dhsprogram.com) | **15,314** |
+| 🇲🇲 **Myanmar** | **2015–16** | [DHS Program](https://dhsprogram.com) | **3,848** |
+| 🇲🇻 **Maldives** | **2016–17** | [DHS Program](https://dhsprogram.com) | **2,643** |
+| 🇵🇰 **Pakistan** | **2017–18** | [DHS Program](https://dhsprogram.com) | **8,280** |
+| 🌏 **Pooled Total** | — | 6 LMICs | **37,982** |
+
+> **Note:** Raw DHS microdata requires free registration at [dhsprogram.com](https://dhsprogram.com). Derived/aggregated CSV outputs in this repository are freely available without registration.
+
+### Study Population & Eligibility
+
+```
+Target Population
+      │
+      ├─ Women of reproductive age: 15–49 years
+      ├─ Had ≥ 1 live birth in the 5 years preceding the survey
+      └─ Inclusion criterion: complete data on mode of delivery
+
+                         ↓  After data cleaning & reconciliation
+
+              ┌─────────────────────────────────────────┐
+              │   Final Pooled Sample: n = 37,982       │
+              ├──────────────────┬──────────────────────┤
+              │  🇧🇩 Bangladesh  │   n =  5,043         │
+              │  🇮🇩 Indonesia   │   n = 15,314         │
+              │  🇲🇻 Maldives    │   n =  2,643         │
+              │  🇲🇲 Myanmar     │   n =  3,848         │
+              │  🇳🇵 Nepal       │   n =  2,854         │
+              │  🇵🇰 Pakistan    │   n =  8,280         │
+              └──────────────────┴──────────────────────┘
+```
 
 ---
 
@@ -112,11 +173,11 @@ CS-Delivery-ML-LMICs/
 │
 ├── README.md
 ├── data/
-│   ├── merged_dhs_six_countries.csv      ← Merged & preprocessed DHS dataset
-│   └── country_prevalence_summary.csv    ← Country-level C-section prevalence
+│   ├── merged_dhs_six_countries.csv      ← Pooled & preprocessed DHS dataset (n=37,982)
+│   └── country_prevalence_summary.csv    ← Country-level C-section prevalence estimates
 │
 ├── notebooks/
-│   ├── 01_preprocessing.ipynb            ← Data cleaning, recoding, merging
+│   ├── 01_preprocessing.ipynb            ← Data cleaning · recoding · pooling
 │   ├── 02_model_training.ipynb           ← 17 ML models · cross-validation
 │   ├── 03_evaluation.ipynb               ← Accuracy · F1 · ROC · confusion matrix
 │   └── 04_shap_explainability.ipynb      ← Global & local SHAP analysis
@@ -128,26 +189,10 @@ CS-Delivery-ML-LMICs/
 │
 ├── outputs/
 │   ├── figures/                          ← 300 DPI publication-ready figures
-│   └── tables/                           ← Model performance & feature tables
+│   └── tables/                           ← Model performance & feature importance tables
 │
 └── LICENSE                               ← MIT License
 ```
-
----
-
-## Data Source
-
-| Dataset | Country | Source | N (Women) |
-|:--------|:--------|:-------|----------:|
-| **DHS 2022** | Bangladesh | [DHS Program](https://dhsprogram.com) | — |
-| **DHS 2022** | Nepal | [DHS Program](https://dhsprogram.com) | — |
-| **DHS 2017–18** | Myanmar | [DHS Program](https://dhsprogram.com) | — |
-| **DHS 2016–17** | Maldives | [DHS Program](https://dhsprogram.com) | — |
-| **DHS 2017** | Indonesia | [DHS Program](https://dhsprogram.com) | — |
-| **DHS 2017–18** | Pakistan | [DHS Program](https://dhsprogram.com) | — |
-| **Combined** | 6 LMICs | Derived | **37,982** |
-
-> **Note:** Raw DHS microdata requires registration at [dhsprogram.com](https://dhsprogram.com). Derived/aggregated CSV outputs in this repository are freely available.
 
 ---
 
@@ -161,7 +206,7 @@ CS-Delivery-ML-LMICs/
 pip install -r requirements.txt
 ```
 
-Or manually:
+Or install manually:
 
 ```python
 packages = [
@@ -171,7 +216,7 @@ packages = [
     "xgboost",          # XGBoost classifier
     "lightgbm",         # LightGBM classifier
     "catboost",         # CatBoost classifier
-    "shap",             # model explainability
+    "shap",             # model explainability (SHAP)
     "matplotlib",       # core visualization
     "seaborn",          # statistical visualization
     "imbalanced-learn", # SMOTE / class balancing
@@ -204,15 +249,18 @@ python scripts/shap_analysis.py --model outputs/best_model.pkl --data data/merge
 
 | Feature | Details |
 |:--------|:--------|
+| **Study Design** | Cross-sectional · multi-country · secondary DHS data |
+| **Funding Body** | USAID (via DHS Program) |
 | **Outcome Variable** | Cesarean delivery (binary: Yes / No) |
-| **Population** | Women aged 15–49 with a live birth |
-| **Countries** | Bangladesh · Nepal · Myanmar · Maldives · Indonesia · Pakistan |
-| **Sample Size** | 37,982 women |
+| **Population** | Women aged 15–49 with ≥ 1 live birth in the preceding 5 years |
+| **Eligibility** | Complete information on mode of delivery |
+| **Countries** | Bangladesh · Nepal · Indonesia · Myanmar · Maldives · Pakistan |
+| **Sample Size** | **37,982** women (pooled) |
 | **Algorithms Tested** | 17 ML algorithms (tree-based, linear, bagging, boosting) |
-| **Best Model** | Extra Trees Classifier |
-| **Best Accuracy** | 0.88 |
-| **Best F1 Score** | 0.87 |
-| **Explainability** | Global SHAP + Local SHAP (LIME-comparable) |
+| **Best Model** | **Extra Trees Classifier** |
+| **Best Accuracy** | **0.88** |
+| **Best F1 Score** | **0.87** |
+| **Explainability** | Global SHAP + Local SHAP |
 | **Output Format** | 300 DPI publication-ready figures |
 
 ---
@@ -221,7 +269,7 @@ python scripts/shap_analysis.py --model outputs/best_model.pkl --data data/merge
 
 | Model | Accuracy | F1 Score | AUC-ROC |
 |:------|:--------:|:--------:|:-------:|
-| **Extra Trees** ⭐ | **0.88** | **0.87** | — |
+| ⭐ **Extra Trees** | **0.88** | **0.87** | — |
 | Random Forest | — | — | — |
 | Gradient Boosting | — | — | — |
 | XGBoost | — | — | — |
@@ -229,27 +277,27 @@ python scripts/shap_analysis.py --model outputs/best_model.pkl --data data/merge
 | CatBoost | — | — | — |
 | Logistic Regression | — | — | — |
 
-> Full performance table available in `outputs/tables/model_comparison.csv`.
+> Full performance table available in `outputs/tables/model_comparison.csv`
 
 ---
 
 ## C-Section Prevalence by Country
 
-| Country | C-Section Prevalence |
-|:--------|:--------------------:|
-| Bangladesh | **44.7%** |
-| Maldives | — |
-| Nepal | — |
-| Pakistan | — |
-| Myanmar | — |
-| Indonesia | **17.6%** |
-| **Overall** | **24.6%** (95% CI: 23.8–25.4) |
+| Country | Survey | n | C-Section Prevalence |
+|:--------|:------:|--:|:--------------------:|
+| 🇧🇩 Bangladesh | 2022 | 5,043 | **44.7%** ↑ Highest |
+| 🇲🇻 Maldives | 2016–17 | 2,643 | — |
+| 🇳🇵 Nepal | 2022 | 2,854 | — |
+| 🇵🇰 Pakistan | 2017–18 | 8,280 | — |
+| 🇲🇲 Myanmar | 2015–16 | 3,848 | — |
+| 🇮🇩 Indonesia | 2023–24 | 15,314 | **17.6%** ↓ Lowest |
+| 🌏 **Overall** | — | **37,982** | **24.6%** (95% CI: 23.8–25.4) |
 
 ---
 
-## Key Predictors (Feature Importance)
+## Key Predictors (SHAP Feature Importance)
 
-Top determinants identified by SHAP and feature importance across all models:
+Top determinants identified across all models and countries:
 
 | Rank | Predictor | Domain |
 |:----:|:----------|:-------|
@@ -267,10 +315,10 @@ Top determinants identified by SHAP and feature importance across all models:
 
 | Domain | Contribution |
 |:-------|:-------------|
-| **Maternal Health** | Predictive modeling for cesarean delivery risk stratification |
-| **Cross-National Analysis** | Comparative insights across six Asian LMICs |
+| **Maternal Health** | Predictive risk stratification for cesarean delivery |
+| **Cross-National Analysis** | Comparative insights across six South & Southeast Asian LMICs |
 | **Machine Learning** | Benchmarks 17 algorithms for maternal health prediction |
-| **Explainability** | SHAP-based global and local feature importance |
+| **Explainability** | Global and local SHAP feature importance |
 | **Public Health** | Evidence for SDG 3 — Universal Health Coverage |
 | **Health Policy** | Actionable insights for regulating C-section rates in LMICs |
 
@@ -307,7 +355,7 @@ Department of Statistics · Shahjalal University of Science and Technology · Sy
 [![Made with Python](https://img.shields.io/badge/Made%20with-Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-ML%20Framework-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)](https://scikit-learn.org)
 [![SHAP](https://img.shields.io/badge/SHAP-Explainability-9333ea?style=flat-square)](https://shap.readthedocs.io)
-[![DHS Program](https://img.shields.io/badge/Data-DHS%20Program-00d4ff?style=flat-square)](https://dhsprogram.com)
+[![DHS Program](https://img.shields.io/badge/Data-DHS%20Program%20%7C%20USAID-00d4ff?style=flat-square)](https://dhsprogram.com)
 [![SUST](https://img.shields.io/badge/University-SUST%20Bangladesh-f59e0b?style=flat-square)](https://www.sust.edu)
 
 *⭐ Star this repo if it helped your research!*
