@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.35in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, backgrounds, shadows, calc}
+\usepackage{mathptmx}          % Times New Roman
+\usepackage[T1]{fontenc}
+\pagestyle{empty}
+
+\usepackage{xcolor}
+\definecolor{boxfill}{RGB}{240,246,252}
+\definecolor{notefill}{RGB}{248,251,255}
+\definecolor{arrowcolor}{RGB}{25,55,105}
+\definecolor{midfill}{RGB}{232,244,238}
+\definecolor{midborder}{RGB}{20,100,75}
+\definecolor{finalfill}{RGB}{228,240,250}
+\definecolor{finalborder}{RGB}{15,65,125}
+
+\tikzset{
+  mainbox/.style={
+    rectangle,
+    rounded corners=5pt,
+    minimum width=11.4cm,
+    minimum height=1.28cm,
+    text width=10.7cm,
+    text centered,
+    draw=arrowcolor,
+    fill=boxfill,
+    font=\bfseries\fontsize{10.5}{13}\selectfont,
+    line width=1.0pt,
+    drop shadow={shadow xshift=1.3pt, shadow yshift=-1.3pt, opacity=0.10}
+  },
+  midbox/.style={
+    rectangle,
+    rounded corners=5pt,
+    minimum width=11.4cm,
+    minimum height=1.28cm,
+    text width=10.7cm,
+    text centered,
+    draw=midborder,
+    fill=midfill,
+    font=\bfseries\fontsize{10.5}{13}\selectfont,
+    line width=1.25pt,
+    drop shadow={shadow xshift=1.4pt, shadow yshift=-1.4pt, opacity=0.12}
+  },
+  finalbox/.style={
+    rectangle,
+    rounded corners=5pt,
+    minimum width=11.4cm,
+    minimum height=1.28cm,
+    text width=10.7cm,
+    text centered,
+    draw=finalborder,
+    fill=finalfill,
+    font=\bfseries\fontsize{10.5}{13}\selectfont,
+    line width=1.40pt,
+    drop shadow={shadow xshift=1.5pt, shadow yshift=-1.5pt, opacity=0.13}
+  },
+  sidebox/.style={
+    rectangle,
+    rounded corners=3.5pt,
+    draw=arrowcolor,
+    dashed,
+    fill=notefill,
+    text width=6.7cm,
+    font=\fontsize{9}{11.5}\selectfont,
+    align=left,
+    line width=0.75pt,
+    inner sep=6.5pt,
+    drop shadow={shadow xshift=0.7pt, shadow yshift=-0.7pt, opacity=0.05}
+  },
+  arrow/.style={
+    line width=1.0pt,
+    ->,
+    >=Stealth,
+    draw=arrowcolor
+  }
+}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+\begin{tikzpicture}[node distance=1.12cm]
+
+% ===================== Main flow =====================
+\node (data) [mainbox] {DHS pooled dataset from six South Asian countries\\($n=37{,}982$ women of reproductive age)};
+\node (preprocess) [mainbox, below=of data] {Data preprocessing, harmonisation and quality control};
+\node (split) [mainbox, below=of preprocess] {Stratified train--test split (70\,:\,30)};
+\node (featuresel) [mainbox, below=of split] {Feature selection via Recursive Feature Elimination};
+\node (imbalance) [mainbox, below=of featuresel] {Class-imbalance correction (SMOTE applied to training data only)};
+\node (models) [mainbox, below=of imbalance] {Development of 17 supervised machine-learning algorithms};
+\node (hyperopt) [mainbox, below=of models] {Hyperparameter optimisation and stratified 10-fold cross-validation};
+\node (eval) [mainbox, below=of hyperopt] {Multi-metric performance evaluation and model ranking};
+\node (best) [midbox, below=of eval] {Selected model: Extra Trees classifier};
+\node (interp) [finalbox, below=of best] {Model interpretation using SHAP and LIME};
+
+% ===================== Connecting arrows =====================
+\draw [arrow] (data) -- node[midway, right, inner sep=2pt] (m1) {} (preprocess);
+\draw [arrow] (preprocess) -- node[midway, right, inner sep=2pt] (m2) {} (split);
+\draw [arrow] (split) -- node[midway, right, inner sep=2pt] (m3) {} (featuresel);
+\draw [arrow] (featuresel) -- node[midway, right, inner sep=2pt] (m4) {} (imbalance);
+\draw [arrow] (imbalance) -- node[midway, right, inner sep=2pt] (m5) {} (models);
+\draw [arrow] (models) -- node[midway, right, inner sep=2pt] (m6) {} (hyperopt);
+\draw [arrow] (hyperopt) -- node[midway, right, inner sep=2pt] (m7) {} (eval);
+\draw [arrow] (eval) -- node[midway, right, inner sep=2pt] (m8) {} (best);
+\draw [arrow] (best) -- node[midway, right, inner sep=2pt] (m9) {} (interp);
+
+% ===================== Side annotations =====================
+\node (note1) [sidebox, right=3.25cm of m1] {Women aged 15--49 years with at least one live birth in the five years preceding the survey; complete information on mode of delivery; Bangladesh, Indonesia, Maldives, Myanmar, Nepal and Pakistan};
+\node (note2) [sidebox, right=3.25cm of m2] {Variables with $>40\%$ missingness excluded; remaining missing values imputed; country-specific coding harmonised; sampling weights retained; analyses performed in Stata 17 and Python 3.12};
+\node (note3) [sidebox, right=3.25cm of m3] {Stratified random split (70\% training, 30\% independent test) preserving the original class distribution of caesarean versus vaginal delivery};
+\node (note4) [sidebox, right=3.25cm of m4] {Recursive Feature Elimination with Random Forest estimator; 20 most informative predictors retained (performed exclusively on the training set)};
+\node (note5) [sidebox, right=3.25cm of m5] {Overall caesarean prevalence $\approx24\%$; Synthetic Minority Over-sampling Technique applied solely to the training partition to avoid information leakage};
+\node (note6) [sidebox, right=3.25cm of m6] {Tree-based ensembles (Extra Trees, Random Forest, XGBoost, LightGBM, CatBoost, Gradient Boosting, AdaBoost), regularised logistic models, LDA/QDA, $k$-NN, multilayer perceptron and Na\"ive Bayes};
+\node (note7) [sidebox, right=3.25cm of m7] {Randomised search over a predefined hyperparameter space; optimisation criterion = ROC-AUC; performance summarised as mean $\pm$ SD and 95\% confidence intervals};
+\node (note8) [sidebox, right=3.25cm of m8] {Accuracy, precision, recall, F1-score, Matthews correlation coefficient and area under the ROC curve; multi-metric ranking used to identify the optimal model; independent test-set evaluation};
+\node (note9) [sidebox, right=3.25cm of m9] {Global feature-importance rankings from the Extra Trees model combined with local explanations generated by SHAP and LIME to enhance clinical interpretability and transparency};
+
+% ===================== Side arrows =====================
+\foreach \m/\n in {m1/note1, m2/note2, m3/note3, m4/note4, m5/note5, m6/note6, m7/note7, m8/note8, m9/note9}
+  \draw [arrow] (\m) -- ++(0.42,0) |- (\n.west);
+
+\end{tikzpicture}
+\end{center}
+\end{document}
